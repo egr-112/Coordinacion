@@ -4,6 +4,7 @@
 
 Options -Indexes
 DirectoryIndex index.html
+ErrorDocument 403 default
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
@@ -25,7 +26,7 @@ RewriteRule ^ - [F,L]
 # Todo lo que no sea un archivo de esta web se rechaza (wp-login.php, .env, .git...)
 # La carpeta .well-known se respeta porque la usa el certificado de seguridad
 RewriteCond %{REQUEST_URI} !/\.well-known/
-RewriteCond %{REQUEST_URI} !/(index\.html|config\.js|sw\.js|manifest\.json|icono\.png|robots\.txt)?$
+RewriteCond %{REQUEST_URI} !/(index\.html|config\.js|sw\.js|manifest\.json|icono\.png|compartir\.jpg|404\.html|robots\.txt)?$
 RewriteRule ^ - [F,L]
 </IfModule>
 
@@ -34,7 +35,7 @@ Header always set X-Content-Type-Options "nosniff"
 Header always set X-Frame-Options "DENY"
 Header always set Content-Security-Policy "frame-ancestors 'none'"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
-Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(self)"
 Header always set Strict-Transport-Security "max-age=15552000"
 <FilesMatch "\.(html|js|json)$">
 Header set Cache-Control "no-cache"
