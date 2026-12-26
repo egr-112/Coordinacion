@@ -1,0 +1,14 @@
+{
+  "name": "Agrupaciones de Voluntarios de Protección Civil",
+  "short_name": "AVPC",
+  "lang": "es",
+  "start_url": "./#operativos",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d2350",
+  "theme_color": "#1746a2",
+  "icons": [
+    { "src": "icono.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
