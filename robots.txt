@@ -1,2 +1,4 @@
+# La web lleva la marca noindex para no salir en Google.
+# Hay que dejar que la lean para que la vean.
 User-agent: *
-Disallow: /
+Allow: /
