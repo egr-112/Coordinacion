@@ -1,0 +1,42 @@
+# Reglas contra bots para un hosting con Apache o LiteSpeed.
+# Subelo a la misma carpeta que index.html con el nombre  .htaccess
+# Esta web no usa PHP ni base de datos en el hosting: solo se sirven sus archivos.
+
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Siempre con conexion segura
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Solo se permite leer: nada de envios al hosting
+RewriteCond %{REQUEST_METHOD} !^(GET|HEAD)$
+RewriteRule ^ - [F,L]
+
+# Herramientas de ataque mas habituales y visitas sin identificar
+RewriteCond %{HTTP_USER_AGENT} ^-?$ [OR]
+RewriteCond %{HTTP_USER_AGENT} (sqlmap|nikto|nmap|masscan|zgrab|wpscan|acunetix|nessus|dirbuster|gobuster|havij|python-requests|libwww-perl) [NC]
+RewriteRule ^ - [F,L]
+
+# Todo lo que no sea un archivo de esta web se rechaza (wp-login.php, .env, .git...)
+# La carpeta .well-known se respeta porque la usa el certificado de seguridad
+RewriteCond %{REQUEST_URI} !/\.well-known/
+RewriteCond %{REQUEST_URI} !/(index\.html|config\.js|sw\.js|manifest\.json|icono\.png|robots\.txt)?$
+RewriteRule ^ - [F,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "DENY"
+Header always set Content-Security-Policy "frame-ancestors 'none'"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+Header always set Strict-Transport-Security "max-age=15552000"
+<FilesMatch "\.(html|js|json)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
